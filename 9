@@ -1,0 +1,115 @@
+#include <vector>
+#include <iostream>
+
+void parall(int a, int h) {
+    std::cout << "S = " << a << " * " << h << " = " << a * h << std::endl;
+}
+
+void palindrom(int num) {
+    if (num < 0) {
+        std::cout << "Chislo otricatelnoe" << std::endl;
+        return;
+    }
+    int result = 0;
+    while (num > 0) {
+        result *= 10;
+        result += num % 10;
+        num = num / 10;
+    }
+    std::cout << result << std::endl;
+}
+
+void mininarray(const std::vector<int>& v) {
+    if (v.empty()) {
+        std::cout << "Array is empty" << std::endl;
+        return;
+    }
+    int min = v[0];
+    for (size_t i = 1;i < v.size(); i++) {
+        if (v[i] < min) {
+            min = v[i];
+        }
+    }
+    std::cout << "Min element in array: " << min << std::endl;
+}
+
+void perfect(long long nums) {
+    if (nums < 2) {
+        std::cout << "Chislo ne dosconale" << std::endl;
+        return;
+    }
+    long long sum = 1;
+    for (long long i = 2;i * i <= nums; i++) {
+        if (nums % i == 0) {
+            sum += i;
+            if (i != nums / i) {
+                sum += nums / i;
+            }
+        }
+    }
+    if (sum == nums) {
+        std::cout << "Chislo doskonale" << std::endl;
+    }
+    else {
+        std::cout << "Chislo ne dosconale" << std::endl;
+    }
+}
+void countdel(long long num_2) {
+    int sum = 0;
+    for (long long i = 1;i * i <= num_2; i++) {
+        if (num_2 % i == 0) {
+            if (i != num_2 / i) {
+                sum += 2;
+            }
+            else {
+                sum++;
+            }
+        }
+    }
+    std::cout << sum << std::endl;
+}
+
+int main() {
+    // Варіант 9
+    // 1. Обчислити площу паралелограма.
+    //    2. Функція для перевертання числа(наприклад, 123 321).
+    //    3. Знайти мінімум у масиві.
+    //    4. Перевірити, чи є число досконалим.
+    //    5. Знайти кількість дільників числа.
+    // Первая функция
+    int digit;
+    int height;
+    std::cout << "Enter the length of the base of the parallelogram: " << std::endl;
+    std::cin >> digit;
+    std::cout << "Enter height: " << std::endl;
+    std::cin >> height;
+    parall(digit, height);
+    // Вторая
+    int digit_2;
+    std::cout << "Enter num: " << std::endl;
+    std::cin >> digit_2;
+    palindrom(digit_2);
+    // Третья
+    int count;
+    std::cout << "Enter array size: (> 0)" << std::endl;
+    std::cin >> count;
+    int digit_5;
+    std::vector<int> arr = {};
+    for (int i = 0;i < count;i++) {
+        std::cout << "Enter " << i << " array element: " << std::endl;
+        std::cin >> digit_5;
+        arr.push_back(digit_5);
+    }
+    mininarray(arr);
+    // Четвёртая
+    long long digit_3;
+    std::cout << "Enter digit (digit > 1)" << std::endl;
+    std::cin >> digit_3;
+    perfect(digit_3);
+    // Пятая
+    long long digit_4;
+    std::cout << "Enter digit: " << std::endl;
+    std::cin >> digit_4;
+    countdel(digit_4);
+    return 0;
+}
